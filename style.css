@@ -1379,3 +1379,29 @@ figure p:not(.finding), .axis { display: flex; justify-content: space-between; g
 @media (max-width: 380px) {
   .about-image-wrapper, .profile-image-wrapper { width: 72vw; height: 72vw; }
 }
+
+.hero-title { line-height: 1.12; margin-top: .6rem; }
+.hero-subtitle { margin-bottom: .35rem; color: var(--primary); }
+.hero-roles { color: #006764; font-weight: 500; text-wrap: balance; }
+.hero-right .hero-description { margin: 1rem 0 .6rem; }
+.story-link { display: inline-block; margin-bottom: 1.5rem; }
+.about-intro { flex: 1; max-width: 680px; }
+.about-intro .hero-description { margin-left: 0; }
+.about-main { max-width: 1260px; }
+.info-card { display: flex; flex-direction: column; padding: clamp(1.2rem, 2.3vw, 2rem); }
+.info-card h3 { color: var(--primary); margin: .8rem 0; line-height: 1.35; font-size: 1.3rem; }
+.info-card p { color: var(--gray-dark); margin-bottom: 1.25rem; }
+.info-card a { margin-top: auto; }
+.about-main .fun-fact { max-width: 660px; margin: 3rem auto 0; }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .about-image-wrapper { width: 31vw; height: 31vw; }
+  .about-hero { gap: 2rem; }
+}
+@media (max-width: 1028px) {
+  .about-main .info-cards { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 768px) {
+  .about-main { padding: 2rem 5%; }
+  .hero-right .hero-description, .about-intro .hero-description { margin-inline: auto; }
+  .hero-title { font-size: clamp(2rem, 8vw, 2.5rem); }
+}
