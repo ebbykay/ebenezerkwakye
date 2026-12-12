@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Projects by Ebenezer Kwakye - Data-driven solutions, automation tools, and innovative web applications">
+  <meta name="description" content="Explore Ebenezer Kwakye’s credit risk and loan portfolio research, insurance pricing analysis, Excel dashboards, Neczux Global Group and Gracehill Assembly.">
   <title>Projects | Ebenezer Kwakye</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css?v=20261212" />
+  <link rel="icon" href="assets/images/EK.png" type="image/png">
 </head>
 <body>
   <div class="background-dim"></div>
@@ -40,125 +40,84 @@
     </ul>
   </nav>
 
-  <!-- Projects Hero -->
-<section class="projects-hero">
-  <div class="hero-content centred-text">
-    <h1 class="section-title">My Projects</h1>
-    <p class="hero-description">
-      Explore a selection of my most impactful work across data analysis, automation tools, and web solutions.
-    </p>
-    <a href="https://linktr.ee/ebenezerkwakye" target="_blank" class="btn btn-primary">
-      <span>View Full Portfolio</span>
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </a>
-  </div>
-</section>
+  <main class="portfolio">
+    <h1>Selected projects</h1>
+    <article id="credit-risk">
+      <div>
+        <p class="eyebrow">Featured research · Final-year project</p>
+        <h2>Credit risk prediction and loan portfolio optimisation</h2>
+        <p>Which loans should a lender fund when both capital and acceptable losses are limited? I compared four machine learning models across 589,249 eligible LendingClub loans, then used their risk estimates to select portfolios for each month of 2015.</p>
+        <details>
+          <summary>Read the case study</summary>
+          <h3>Estimating risk</h3>
+          <p>I compared logistic regression, a decision tree, Random Forest and XGBoost. XGBoost had the lowest average squared error on validation data, narrowly ahead of Random Forest. Even so, it underestimated the share of loans written off in the test period.</p>
+          <h3>Choosing loans</h3>
+          <p>I used calibrated charge-off probabilities to estimate losses. The optimiser chose whole loans to maximise estimated net value within a budget and an expected loss limit. I varied those limits to see how funding decisions changed.</p>
+          <h3>Where the evidence ends</h3>
+          <p>This prototype uses historical US loans. Applying it in Ghana would require local validation. Time series forecasting remains conditional on access to dated repayment histories.</p>
+          <a href="blog.html#probabilities">Why the prediction gap matters →</a>
+        </details>
+      </div>
+      <figure>
+        <figcaption>Charge-offs in the 2015 test cohort</figcaption>
+        <p>XGBoost prediction <strong>13.03%</strong></p>
+        <div class="bar" style="--value:65.15%"></div>
+        <p>Observed rate <strong>14.88%</strong></p>
+        <div class="bar observed" style="--value:74.4%"></div>
+        <div class="axis"><span>0%</span><span>10%</span><span>20%</span></div>
+        <p class="finding">The model underestimated charge-offs by <strong>1.85 percentage points.</strong></p>
+      </figure>
+    </article>
 
-  <!-- Projects Grid -->
-  <section class="projects-grid">
-  <div class="project-card animate-on-scroll">
-    <div class="project-image">
-      <img src="assets/images/dashboard_preview.png" alt="Sales Performance Analysis">
-      <div class="project-tags">
-        <span class="tag">Business-Driven Analysis</span>
-        <span class="tag">Data Manipulation</span>
-        <span class="tag">Executive Dashboard Design & Storytelling</span>
-      </div>
-    </div>
-    <div class="project-content">
-      <h3>Sales Performance Analysis (Excel)</h3>
-      <p>
-        A half-year Excel sales performance analysis (Jan–Jun 2025) covering revenue trends,
-        quantity sold, product and regional performance, with an executive dashboard for
-        management decision-making.
-      </p>
-      <div class="project-links">
-        <a href="https://drive.google.com/drive/folders/1Ibbxe1wp8Abmq9tsdnNHAL8_Q42EcDSs?usp=sharing"
-           class="btn btn-secondary"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span>Case Study</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </a>
-
-        <a href="https://github.com/ebbykay/brightwave-electronics-sales-analysis-excel"
-           class="btn btn-secondary"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span>Live Demo</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                 stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-          </a>
+    <section class="projects-grid" aria-label="More projects">
+      <article class="project-card">
+        <div class="project-image"><img loading="lazy" src="assets/images/pure_premium_work.png" alt=""></div>
+        <div class="project-content">
+          <span class="eyebrow">Actuarial analysis</span>
+          <h2>Insurance pricing and claims</h2>
+          <p>I examined how often claims occurred and how much each claim cost. I combined both measures to estimate expected losses and check whether premiums covered the risk across customer groups.</p>
+          <div class="project-links">
+            <a class="btn btn-secondary" href="https://github.com/ebbykay/american_international_group-actuarial-claims-risk-pricing-analysis">View analysis</a>
+          </div>
         </div>
-      </div>
-    </div>
-    
-
-    <div class="project-card animate-on-scroll">
-      <div class="project-image">
-        <img src="assets/images/pure_premium_work.png" alt="Acturial_Analysis">
-        <div class="project-tags">
-          <span class="tag">Actuarial Analysis</span>
-          <span class="tag">Risk Assessment</span>
-          <span class="tag">Insurance Pricing</span>
+      </article>
+      <article class="project-card">
+        <div class="project-image"><img loading="lazy" src="assets/images/dashboard_preview.png" alt=""></div>
+        <div class="project-content">
+          <span class="eyebrow">Excel · Business intelligence</span>
+          <h2>Brightwave sales dashboard</h2>
+          <p>I built an Excel dashboard for January to June 2025. Managers can compare revenue with units sold and see which products and regions drove the changes.</p>
+          <div class="project-links">
+            <a class="btn btn-secondary" href="https://github.com/ebbykay/brightwave-electronics-sales-analysis-excel">View workbook repository</a>
+            <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1Ibbxe1wp8Abmq9tsdnNHAL8_Q42EcDSs?usp=sharing">Case study</a>
+          </div>
         </div>
-      </div>
-      <div class="project-content">
-        <h3>Actuarial Claims Experience & Pricing Adequacy Analysis</h3>
-        <p>An actuarial case study analysing historical insurance claims to assess risk exposure, expected losses, and pricing adequacy. The project demonstrates practical application of actuarial frequency-severity modelling, risk segmentation, and management-level reporting..</p>
-        <div class="project-links">
-         <a href="https://github.com/ebbykay/american_international_group-actuarial-claims-risk-pricing-analysis"
-           class="btn btn-secondary"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span>Explore Analysis</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-            </svg>
-          </a>
+      </article>
+      <article class="project-card">
+        <div class="project-image"><img loading="lazy" src="assets/images/NGG.png" alt=""></div>
+        <div class="project-content">
+          <span class="eyebrow">Founder · Business systems</span>
+          <h2>Neczux Global Group</h2>
+          <p>I built the company website to help entrepreneurs find the right service, from business planning to software and design, and submit an enquiry to the team.</p>
+          <div class="project-links">
+            <a class="btn btn-secondary" href="https://ebbykay.github.io/neczuxglobalgroup/">Visit Neczux</a>
+          </div>
         </div>
-      </div>
-    </div>
-
-    <div class="project-card animate-on-scroll">
-      <div class="project-image">
-        <img src="assets/images/NGG.png" alt="Neczux Global Branding Suite">
-        <div class="project-tags">
-          <span class="tag">Creative Services</span>
-          <span class="tag">Tech Solutions</span>
-          <span class="tag">Business Development Services</span>
+      </article>
+      <article class="project-card">
+        <div class="project-image"><div class="wordmark" aria-hidden="true">Gracehill Assembly</div></div>
+        <div class="project-content">
+          <span class="eyebrow">Community · Web development</span>
+          <h2>Gracehill Assembly</h2>
+          <p>I built the public site so visitors can find service times, explore ministries and connect with the church. I’m also developing an administration portal for enquiries and programme scheduling.</p>
+          <div class="project-links">
+            <a class="btn btn-secondary" href="https://github.com/ebbykay/gracehillassembly">View development</a>
+          </div>
         </div>
-      </div>
-      <div class="project-content">
-        <h3>Neczux Global Branding Suite</h3>
-        <p>A technology-driven business group that designs, builds, and automates digital systems for startups, SMEs, and professionals—combining creative execution, IT solutions, and strategic thinking to enable scalable growth.</p>
-        <div class="project-links">
-          <a href="https://ebbykay.github.io/neczuxglobal"
-             class="btn btn-secondary"
-             target="_blank"
-             rel="noopener noreferrer">
-            <span>View Showcase</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+      </article>
+    </section>
+    <a class="text-link" href="https://linktr.ee/ebenezerkwakye">More of my work →</a>
+  </main>
 
   <!-- Consistent Footer -->
   <footer>
@@ -185,7 +144,7 @@
               <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
             </svg>
           </a>
-          <a href="https://linkedin.com/in/ebenezer-kwakye1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a href="https://linkedin.com/in/ebenezerkwakye7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
               <rect x="2" y="9" width="4" height="12"></rect>
@@ -222,11 +181,11 @@
       </div>
     </div>
     <div class="copyright">
-      <p>&copy; <span class="copyright-year">2025</span> Ebenezer Kwakye. All rights reserved.</p>
+      <p>&copy; <span class="copyright-year">2026</span> Ebenezer Kwakye. All rights reserved.</p>
     </div>
   </footer>
 
   <script src="https://unpkg.com/scrollreveal"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261212"></script>
 </body>
 </html>

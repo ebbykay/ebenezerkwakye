@@ -72,63 +72,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Typewriter Effect with Improved Timing
-  const typedTextSpan = document.querySelector(".typed-text");
-  const cursorSpan = document.querySelector(".cursor");
-  
-  if (typedTextSpan && cursorSpan) {
-    const textArray = [
-      "data-driven solutions",
-      "scalable systems", 
-      "machine learning models",
-      "innovative web apps",
-      "educational content"
-    ];
-    const typingDelay = 100;
-    const erasingDelay = 50;
-    const newTextDelay = 1500;
-    let textArrayIndex = 0;
-    let charIndex = 0;
-    let timeoutId;
-
-    const type = () => {
-      if (charIndex < textArray[textArrayIndex].length) {
-        typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-        charIndex++;
-        timeoutId = setTimeout(type, typingDelay);
-      } else {
-        cursorSpan.classList.remove('typing');
-        timeoutId = setTimeout(erase, newTextDelay);
-      }
-    };
-
-    const erase = () => {
-      if (charIndex > 0) {
-        typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex-1);
-        charIndex--;
-        timeoutId = setTimeout(erase, erasingDelay);
-      } else {
-        cursorSpan.classList.add('typing');
-        textArrayIndex = (textArrayIndex + 1) % textArray.length;
-        timeoutId = setTimeout(type, typingDelay + 500);
-      }
-    };
-
-    // Start effect
-    cursorSpan.classList.add('typing');
-    timeoutId = setTimeout(type, 1000);
-    
-    // Cleanup on page hide
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearTimeout(timeoutId);
-      } else if (!typedTextSpan.textContent) {
-        cursorSpan.classList.add('typing');
-        timeoutId = setTimeout(type, 1000);
-      }
-    });
-  }
-
   // Scroll Reveal Animation
   if (typeof ScrollReveal !== 'undefined') {
     const sr = ScrollReveal({
@@ -167,49 +110,5 @@ document.addEventListener('DOMContentLoaded', function() {
   const copyrightYear = document.querySelector('.copyright-year');
   if (copyrightYear) {
     copyrightYear.textContent = new Date().getFullYear();
-  }
-
-  // Form Submission Handling
-  const form = document.querySelector('form');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"]');
-      
-      if (!submitBtn) return;
-      
-      const originalText = submitBtn.textContent;
-      let successMsg = form.querySelector('.form-success') || document.createElement('div');
-      
-      try {
-        // Show loading state
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span class="spinner"></span> Sending...';
-        
-        // Simulate form submission
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        
-        // Show success message
-        successMsg.className = 'form-success';
-        successMsg.textContent = 'Message sent successfully!';
-        form.appendChild(successMsg);
-        form.reset();
-        
-      } catch (error) {
-        console.error('Error:', error);
-        successMsg.className = 'form-error';
-        successMsg.textContent = 'Error sending message. Please try again.';
-        form.appendChild(successMsg);
-        
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-        
-        // Remove message after delay
-        setTimeout(() => {
-          successMsg.remove();
-        }, 5000);
-      }
-    });
   }
 });

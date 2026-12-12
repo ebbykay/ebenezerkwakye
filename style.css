@@ -1307,3 +1307,75 @@ footer {
 
 
 
+
+/* Portfolio and research notes */
+.portfolio, .notes {
+  width: min(1120px, 91%);
+  margin: 2.5rem auto 5rem;
+  color: var(--primary);
+}
+.portfolio h1, .notes h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1.6rem;
+}
+#credit-risk {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  background: var(--primary);
+  color: white;
+  padding: clamp(1.3rem, 4vw, 3.4rem);
+  border-radius: 16px;
+}
+#credit-risk, .notes article { scroll-margin-top: 6rem; }
+.eyebrow {
+  font: bold .78rem/1.6 'Space Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #006b68;
+}
+#credit-risk .eyebrow, #credit-risk a, summary { color: var(--secondary-light); }
+.portfolio h2, .notes h2 { line-height: 1.22; margin: .65rem 0 1rem; }
+#credit-risk h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+summary { cursor: pointer; margin-top: 1.25rem; font-weight: 600; }
+details h3 { margin: 1rem 0 .3rem; }
+details a { display: inline-block; margin-top: 1rem; }
+#credit-risk figure {
+  background: #072649;
+  border-radius: 12px;
+  padding: clamp(1rem, 2.6vw, 2rem);
+  font-size: .95rem;
+}
+figcaption { font-weight: 600; font-size: 1.1rem; }
+figure p { margin-top: 1.35rem; }
+figure p:not(.finding), .axis { display: flex; justify-content: space-between; gap: .5rem; }
+.bar { margin: .45rem 0; height: 13px; background: #26496a; border-radius: 3px; }
+.bar::before { content: ""; display: block; width: var(--value); height: 100%; background: #96baf8; border-radius: inherit; }
+.bar.observed::before { background: var(--secondary); }
+.axis { font-size: .8rem; color: var(--light); }
+.finding { padding-top: 1rem; border-top: 1px solid #426281; }
+.portfolio .projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+.portfolio .project-content { text-align: left; }
+.portfolio .project-image { background: #e1eaf4; }
+.portfolio .project-image img { object-fit: contain; }
+.wordmark { display: grid; place-items: center; height: 100%; background: #202344; color: #ffebbf; font: 2rem Georgia, serif; }
+.notes { max-width: 740px; }
+.notes article { padding: 2rem 0; border-top: 1px solid #b0c6d6; }
+.notes p { line-height: 1.8; color: var(--gray-dark); margin-bottom: 1rem; }
+.notes a, a.text-link { color: #006764; text-decoration: underline; text-underline-offset: .2em; }
+.contact-card .btn { max-width: 100%; overflow-wrap: anywhere; padding-inline: .8rem; }
+.contact-card .btn span { min-width: 0; }
+@media (max-width: 800px) {
+  #credit-risk, .portfolio .projects-grid { grid-template-columns: 1fr; }
+  .contact-methods, .skills-grid, .info-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .about-image-wrapper, .profile-image-wrapper { width: 72vw; height: 72vw; }
+}
