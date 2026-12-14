@@ -19,7 +19,7 @@ span,[aria-current],.dark .label,.dark .link,header a:hover,footer a:hover{color
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{letter-spacing:-.052em;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(48px,6vw,88px);margin:24px 0}
-.hero h1{font-size:clamp(78px,8.6vw,122px);line-height:.94;letter-spacing:-.074em;margin:30px 0}
+.hero h1{font-size:clamp(78px,8.6vw,122px);line-height:.94;letter-spacing:-.06em;margin:30px 0}
 .hero strong{font-size:clamp(17px,1.55vw,22px);font-weight:500;letter-spacing:-.025em}
 p{color:#495a60;margin:15px 0;max-width:72ch;font-size:17px}
 .dark p{color:#bdcaca;max-width:60ch;font-size:clamp(17px,1.47vw,21px)}
